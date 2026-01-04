@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <script src="nui://game/ui/jquery.js" type="text/javascript"></script>
+</head>
+
+
+<body style="display:none;">
+
+<div id="results-banner" class="results-banner">
+        <div class="banner-title">OPTIMIZATION COMPLETE</div>
+        <div class="banner-stat">MAXIMUM PERFORMANCE: <span id="max-fps-val">0</span> FPS</div>
+    </div>
+
+    <div id="container">
+        <div class="stats-header">
+            <div class="stat"><span class="label">Fps:</span> <span id="fps">0</span></div>
+            <div class="stat"><span class="label">Ping:</span> <span id="ping">0</span>ms</div>
+        </div>
+
+<div class="section-title">Optimization Profiles</div>
+<div class="profile-container">
+    <div class="btn-grid">
+        <button class="opt-btn" data-level="0" onclick="updateDesc('std')">Standard</button>
+        <button class="opt-btn" data-level="1" onclick="updateDesc('bal')">Balanced</button>
+        <button class="opt-btn" data-level="2" onclick="updateDesc('ult')">Ultra FPS</button>
+    </div>
+    
+    <div id="profile-desc" class="desc-box">
+        Select a profile to see technical changes.
+    </div>
+</div>
+
+    <div class="section">
+    <div class="section-title">Quick Utilities</div>
+    <div class="btn-grid">
+        <button class="action-btn" onclick="$.post(`https://${GetParentResourceName()}/clearArea`)">Clear Debris</button>
+        <button class="action-btn" onclick="$.post(`https://${GetParentResourceName()}/toggleCinematic`)">Cinematic HUD</button>
+    </div>
+    
+    <button class="preview-btn" onclick="$.post(`https://${GetParentResourceName()}/startPreview`)">
+        PREVIEW CHANGES (Weather & Time)
+    </button>
+</div>
+        
+        <div class="footer">Press Preview Changes to Exit Menu</div>
+    </div>
+    <script src="script.js"></script>
+
+
+
+</body>
+</html>
